@@ -36,7 +36,7 @@ Luna is a GNOME Shell extension that displays the current moon phase directly in
 
 ## 🛠 Installation
 
-Supports GNOME Shell **46, 47, 48, 49 and 50**.
+Supports GNOME Shell **46, 47, 48, 49, 50 and 51**.
 
 ### From GNOME Extensions Website
 
@@ -63,7 +63,7 @@ gnome-extensions enable luna@thanderoy.github.io
 
 **Restart GNOME Shell:**
 
-- **Wayland**: Log out and log back in (GNOME 50 is Wayland-only)
+- **Wayland**: Log out and log back in (GNOME 50 and later are Wayland-only)
 - **Xorg** (GNOME 46–48 only): Press `Alt+F2`, type `r`, press Enter
 
 ---
