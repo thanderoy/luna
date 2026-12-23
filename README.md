@@ -1,7 +1,7 @@
 
 # 🌙 Luna - Moon Phase Indicator
 
-Luna is a GNOME Shell extension that displays the current moon phase directly in your top bar. Using astronomical calculations based on the Julian Date algorithm, Luna provides accurate lunar information without requiring an internet connection.
+Luna is a GNOME Shell extension that displays the current moon phase directly in your top bar. Using astronomical calculations based on the Moon's actual orbit, Luna provides accurate lunar information without requiring an internet connection.
 
 ---
 
@@ -112,17 +112,16 @@ sudo pacman -S glib2
 
 ## 🧮 How It Works
 
-Luna calculates moon phases using the **Julian Date algorithm**:
+Luna calculates the Moon's position using the main terms from Jean Meeus' *Astronomical Algorithms*:
 
 1. Converts current date to Julian Date
-2. Calculates days since a known new moon (Jan 6, 2000)
-3. Uses the synodic month length (~29.53 days) to determine lunar age
-4. Maps lunar age to one of 8 phases
-5. Calculates illumination using cosine approximation
+2. Calculates the Moon's angle from the Sun, and its distance from Earth
+3. Maps that angle to one of 8 phases and to the illuminated percentage
+4. Finds the last new moon to determine lunar age
 
 This approach is:
 
-- **Accurate** - Based on established astronomical formulas
+- **Accurate** - Within about 250 km for distance, 0.25% for illumination and 10 minutes for age, checked against an astronomical ephemeris for 1970-2070
 - **Offline** - No internet connection required
 - **Fast** - Instant calculations, no network latency
 
