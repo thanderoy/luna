@@ -16,6 +16,10 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 // GNOME 46/47 only know `vertical`, and GJS throws on unknown properties.
 const HAS_ORIENTATION = !!GObject.Object.find_property.call(St.BoxLayout, 'orientation');
 
+// Secondary text is faded rather than given its own color, so that it stays
+// readable on both light and dark shell themes.
+const DIM_OPACITY = 166;
+
 /**
  * Build the St.BoxLayout direction property for the running shell
  * @param {boolean} vertical - Stack children vertically
@@ -35,11 +39,14 @@ function boxDirection(vertical) {
 export const CustomPopupMenu = GObject.registerClass(
 class CustomPopupMenu extends PopupMenu.PopupBaseMenuItem {
     _init(onRefresh) {
+        // Not `reactive: false`: that is themed as disabled, greying out the text
         super._init({
-            reactive: false,
+            activate: false,
+            hover: false,
             can_focus: false,
-            style_class: 'moon-popup-container'
+            style_class: 'luna-popup-container'
         });
+        this.track_hover = false;
 
         this._onRefresh = onRefresh;
         this._buildLayout();
@@ -50,7 +57,7 @@ class CustomPopupMenu extends PopupMenu.PopupBaseMenuItem {
         this._mainContainer = new St.BoxLayout({
             ...boxDirection(true),
             x_expand: true,
-            style_class: 'moon-popup-content'
+            style_class: 'luna-popup-content'
         });
         this.add_child(this._mainContainer);
 
@@ -64,8 +71,9 @@ class CustomPopupMenu extends PopupMenu.PopupBaseMenuItem {
         });
 
         const refreshBtn = new St.Button({
-            style_class: 'button icon-button refresh-button',
-            can_focus: true
+            style_class: 'button icon-button luna-refresh-button',
+            can_focus: true,
+            accessible_name: 'Refresh'
         });
         const refreshIcon = new St.Icon({
             icon_name: 'view-refresh-symbolic',
@@ -86,27 +94,29 @@ class CustomPopupMenu extends PopupMenu.PopupBaseMenuItem {
             ...boxDirection(true),
             x_align: Clutter.ActorAlign.CENTER,
             x_expand: true,
-            style_class: 'hero-section'
+            style_class: 'luna-hero-section'
         });
 
         // Moon icon (large)
         this._moonIcon = new St.Icon({
             icon_name: 'weather-clear-night-symbolic',
             icon_size: 80,
-            style_class: 'moon-main-icon'
+            style_class: 'luna-main-icon',
+            x_align: Clutter.ActorAlign.CENTER
         });
 
         // Phase title
         this._phaseTitle = new St.Label({
             text: '',
-            style_class: 'phase-title',
+            style_class: 'luna-phase-title',
             x_align: Clutter.ActorAlign.CENTER
         });
 
         // Illumination label
         this._illuminationLabel = new St.Label({
             text: '',
-            style_class: 'illumination-label',
+            style_class: 'luna-illumination-label',
+            opacity: DIM_OPACITY,
             x_align: Clutter.ActorAlign.CENTER
         });
 
@@ -121,7 +131,7 @@ class CustomPopupMenu extends PopupMenu.PopupBaseMenuItem {
         const detailsBox = new St.BoxLayout({
             ...boxDirection(true),
             x_expand: true,
-            style_class: 'details-section'
+            style_class: 'luna-details-section'
         });
 
         // Next Phase row (centered)
@@ -132,11 +142,11 @@ class CustomPopupMenu extends PopupMenu.PopupBaseMenuItem {
         });
         nextPhaseRow.add_child(new St.Label({
             text: 'Next Phase: ',
-            style_class: 'dim-label'
+            opacity: DIM_OPACITY
         }));
         this._nextPhaseValue = new St.Label({
             text: '',
-            style_class: 'value-label'
+            style_class: 'luna-value-label'
         });
         nextPhaseRow.add_child(this._nextPhaseValue);
         detailsBox.add_child(nextPhaseRow);
@@ -145,7 +155,7 @@ class CustomPopupMenu extends PopupMenu.PopupBaseMenuItem {
         const columnsContainer = new St.BoxLayout({
             ...boxDirection(false),
             x_expand: true,
-            style_class: 'columns-container'
+            style_class: 'luna-columns-container'
         });
 
         // Left column (Distance)
@@ -156,13 +166,14 @@ class CustomPopupMenu extends PopupMenu.PopupBaseMenuItem {
         });
         distCol.add_child(new St.Label({
             text: 'DISTANCE',
-            style_class: 'dim-label small-caps-label',
+            style_class: 'luna-small-caps-label',
+            opacity: DIM_OPACITY,
             x_align: Clutter.ActorAlign.CENTER,
             x_expand: true
         }));
         this._distanceValue = new St.Label({
             text: '',
-            style_class: 'value-label-large',
+            style_class: 'luna-value-label-large',
             x_align: Clutter.ActorAlign.CENTER
         });
         distCol.add_child(this._distanceValue);
@@ -175,13 +186,14 @@ class CustomPopupMenu extends PopupMenu.PopupBaseMenuItem {
         });
         ageCol.add_child(new St.Label({
             text: 'AGE',
-            style_class: 'dim-label small-caps-label',
+            style_class: 'luna-small-caps-label',
+            opacity: DIM_OPACITY,
             x_align: Clutter.ActorAlign.CENTER,
             x_expand: true
         }));
         this._ageValue = new St.Label({
             text: '',
-            style_class: 'value-label-large',
+            style_class: 'luna-value-label-large',
             x_align: Clutter.ActorAlign.CENTER
         });
         ageCol.add_child(this._ageValue);
