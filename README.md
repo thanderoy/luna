@@ -80,7 +80,7 @@ gnome-extensions prefs luna@thanderoy.github.io
 
 - **Panel Position** - Place Luna in the Left, Center, or Right section of the top bar
 - **Hemisphere Selection** - Northern or Southern (moon phases appear mirrored in southern hemisphere)
-- **Update Interval** - How often to recalculate moon phase (15 min - 24 hours)
+- **Update Interval** - How often to recalculate moon phase (15 min - 24 hours). Luna also recalculates whenever you open the popup or the system wakes from sleep.
 
 ---
 

@@ -14,6 +14,7 @@ import GLib from 'gi://GLib';
 import St from 'gi://St';
 
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
+import * as LoginManager from 'resource:///org/gnome/shell/misc/loginManager.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { CustomPopupMenu } from '../ui/customPopupMenu.js';
@@ -66,6 +67,15 @@ class MoonPhaseIndicator extends PanelMenu.Button {
         this._startTimer();
     }
 
+        // The timer stands still while the system is suspended
+        LoginManager.getLoginManager().connectObject(
+            'prepare-for-sleep',
+            (_manager, aboutToSuspend) => {
+                if (!aboutToSuspend) this._updateMoonPhase();
+            },
+            this
+        );
+
     _initSettings() {
         this._settings = this._extension.getSettings();
 
@@ -102,6 +112,11 @@ class MoonPhaseIndicator extends PanelMenu.Button {
         this.menu.addMenuItem(this._menuContent);
     }
 
+
+        // The popup shows values that change by the minute
+        this.menu.connect('open-state-changed', (_menu, isOpen) => {
+            if (isOpen) this._updateMoonPhase();
+        });
     _startTimer() {
         this._stopTimer();
 
