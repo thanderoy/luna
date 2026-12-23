@@ -111,7 +111,7 @@ export default class LunaPreferences extends ExtensionPreferences {
         // Bind the spin row to settings (convert minutes to seconds)
         intervalRow.adjustment.connect('value-changed', () => {
             const minutes = intervalRow.adjustment.value;
-            settings.set_int('update-interval', minutes * 60);
+            settings.set_int('update-interval', Math.round(minutes * 60));
         });
 
         // Update spin row when settings change externally
