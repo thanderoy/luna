@@ -128,7 +128,7 @@ export default class LunaPreferences extends ExtensionPreferences {
         // About row
         const aboutRow = new Adw.ActionRow({
             title: 'Luna - Moon Phase Indicator',
-            subtitle: `Version ${this.metadata.version} • Uses astronomical calculation`,
+            subtitle: `Version ${this.metadata['version-name']} • Uses astronomical calculation`,
         });
         aboutGroup.add(aboutRow);
 
