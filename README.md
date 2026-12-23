@@ -40,7 +40,7 @@ Supports GNOME Shell **46, 47, 48, 49 and 50**.
 
 ### From GNOME Extensions Website
 
-Install Luna from [extensions.gnome.org](https://extensions.gnome.org/extension/luna/).
+Install Luna from [extensions.gnome.org](https://extensions.gnome.org/extension/8069/luna-moon-phase-indicator/).
 
 Make sure you have [GNOME Shell integration](https://wiki.gnome.org/Projects/GnomeShellIntegration) enabled for your browser.
 
