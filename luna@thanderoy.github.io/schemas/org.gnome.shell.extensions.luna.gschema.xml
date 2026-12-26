@@ -3,18 +3,28 @@
   <schema id="org.gnome.shell.extensions.luna" path="/org/gnome/shell/extensions/luna/">
 
     <key name="update-interval" type="i">
+      <range min="900" max="86400"/>
       <default>3600</default>
       <summary>Update Interval</summary>
       <description>How often to recalculate moon phase data, in seconds. Default is 3600 (1 hour). Range: 900 (15 min) to 86400 (24 hours).</description>
     </key>
 
     <key name="hemisphere" type="s">
+      <choices>
+        <choice value="northern"/>
+        <choice value="southern"/>
+      </choices>
       <default>'northern'</default>
       <summary>Hemisphere</summary>
       <description>Select your hemisphere. In the southern hemisphere, moon phases appear horizontally mirrored.</description>
     </key>
 
     <key name="panel-position" type="s">
+      <choices>
+        <choice value="left"/>
+        <choice value="center"/>
+        <choice value="right"/>
+      </choices>
       <default>'right'</default>
       <summary>Panel Position</summary>
       <description>Which panel box to place the indicator in: 'left', 'center', or 'right'.</description>

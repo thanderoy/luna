@@ -12,7 +12,9 @@ import GObject from 'gi://GObject';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import St from 'gi://St';
+import Clutter from 'gi://Clutter';
 
+import * as LoginManager from 'resource:///org/gnome/shell/misc/loginManager.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
@@ -64,6 +66,15 @@ class MoonPhaseIndicator extends PanelMenu.Button {
         this._buildUI();
         this._updateMoonPhase();
         this._startTimer();
+
+        // The timer stands still while the system is suspended
+        LoginManager.getLoginManager().connectObject(
+            'prepare-for-sleep',
+            (_manager, aboutToSuspend) => {
+                if (!aboutToSuspend) this._updateMoonPhase();
+            },
+            this
+        );
     }
 
     _initSettings() {
@@ -92,14 +103,20 @@ class MoonPhaseIndicator extends PanelMenu.Button {
         // Panel icon
         this._icon = new St.Icon({
             icon_name: 'weather-clear-night-symbolic',
-            style_class: 'system-status-icon',
-            icon_size: ICON_SIZE
+            style_class: 'system-status-icon luna-panel-icon',
+            icon_size: ICON_SIZE,
+            y_align: Clutter.ActorAlign.CENTER
         });
         this.add_child(this._icon);
 
         // Popup menu content (with integrated refresh button)
         this._menuContent = new CustomPopupMenu(() => this._updateMoonPhase());
         this.menu.addMenuItem(this._menuContent);
+
+        // The popup shows values that change by the minute
+        this.menu.connect('open-state-changed', (_menu, isOpen) => {
+            if (isOpen) this._updateMoonPhase();
+        });
     }
 
     _startTimer() {
