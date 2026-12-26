@@ -16,6 +16,7 @@ Luna is a GNOME Shell extension that displays the current moon phase directly in
   - Lunar age (days)
 - **Hemisphere Support** - Toggle between Northern/Southern hemisphere (icons flip accordingly)
 - **Configurable Panel Position** - Place Luna in the left, center, or right section of the top bar
+- **Light and Dark Themes** - Icons and text stay readable on both, including Ubuntu and GNOME Classic
 - **Works Offline** - Uses astronomical formulas, no internet required
 - **Configurable** - Adjustable update interval (15 min - 24 hours)
 - **Lightweight** - Minimal resource usage
@@ -42,7 +43,7 @@ Supports GNOME Shell **46, 47, 48, 49, 50 and 51**.
 
 Install Luna from [extensions.gnome.org](https://extensions.gnome.org/extension/8069/luna-moon-phase-indicator/).
 
-Make sure you have [GNOME Shell integration](https://wiki.gnome.org/Projects/GnomeShellIntegration) enabled for your browser.
+Make sure you have [GNOME Shell integration](https://gnome.pages.gitlab.gnome.org/gnome-browser-integration/) enabled for your browser.
 
 ### Manual Installation
 
@@ -65,6 +66,8 @@ gnome-extensions enable luna@thanderoy.github.io
 
 - **Wayland**: Log out and log back in (GNOME 50 and later are Wayland-only)
 - **Xorg** (GNOME 46–48 only): Press `Alt+F2`, type `r`, press Enter
+
+Manual installs don't update automatically. To update, run `git pull`, then repeat the compile, copy and restart steps.
 
 ---
 
