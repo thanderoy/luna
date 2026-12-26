@@ -23,12 +23,11 @@ import { MoonPhaseIndicator } from './utils/moonPhaseIndicator.js';
 export default class MoonPhaseIndicatorExtension extends Extension {
     enable() {
         this._settings = this.getSettings();
-        this._indicator = new MoonPhaseIndicator(this);
-        this._addToPanel();
+        this._createIndicator();
 
         this._positionChangedId = this._settings.connect(
             'changed::panel-position',
-            () => this._repositionIndicator()
+            () => this._createIndicator()
         );
     }
 
@@ -39,29 +38,20 @@ export default class MoonPhaseIndicatorExtension extends Extension {
         }
         this._settings = null;
 
-        if (this._indicator) {
-            this._indicator.destroy();
-            this._indicator = null;
-        }
+        this._destroyIndicator();
     }
 
-    _addToPanel() {
+    _createIndicator() {
+        // The panel has no API to move an indicator, so replace the old one
+        this._destroyIndicator();
+
+        this._indicator = new MoonPhaseIndicator(this);
         const box = this._settings.get_string('panel-position');
         Main.panel.addToStatusArea(this.uuid, this._indicator, 0, box);
     }
 
-    _repositionIndicator() {
-        // Unregister from statusArea without destroying the indicator
-        delete Main.panel.statusArea[this.uuid];
-
-        // Remove from whichever box currently holds the indicator
-        for (const box of [Main.panel._leftBox, Main.panel._centerBox, Main.panel._rightBox]) {
-            if (box.contains(this._indicator)) {
-                box.remove_child(this._indicator);
-                break;
-            }
-        }
-
-        this._addToPanel();
+    _destroyIndicator() {
+        this._indicator?.destroy();
+        this._indicator = null;
     }
 }

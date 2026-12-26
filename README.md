@@ -1,7 +1,7 @@
 
 # 🌙 Luna - Moon Phase Indicator
 
-Luna is a GNOME Shell extension that displays the current moon phase directly in your top bar. Using astronomical calculations based on the Julian Date algorithm, Luna provides accurate lunar information without requiring an internet connection.
+Luna is a GNOME Shell extension that displays the current moon phase directly in your top bar. Using astronomical calculations based on the Moon's actual orbit, Luna provides accurate lunar information without requiring an internet connection.
 
 ---
 
@@ -36,11 +36,11 @@ Luna is a GNOME Shell extension that displays the current moon phase directly in
 
 ## 🛠 Installation
 
-Supports GNOME Shell **46, 47, 48, 49 and 50**.
+Supports GNOME Shell **46, 47, 48, 49, 50 and 51**.
 
 ### From GNOME Extensions Website
 
-Install Luna from [extensions.gnome.org](https://extensions.gnome.org/extension/luna/).
+Install Luna from [extensions.gnome.org](https://extensions.gnome.org/extension/8069/luna-moon-phase-indicator/).
 
 Make sure you have [GNOME Shell integration](https://wiki.gnome.org/Projects/GnomeShellIntegration) enabled for your browser.
 
@@ -63,7 +63,7 @@ gnome-extensions enable luna@thanderoy.github.io
 
 **Restart GNOME Shell:**
 
-- **Wayland**: Log out and log back in (GNOME 50 is Wayland-only)
+- **Wayland**: Log out and log back in (GNOME 50 and later are Wayland-only)
 - **Xorg** (GNOME 46–48 only): Press `Alt+F2`, type `r`, press Enter
 
 ---
@@ -80,7 +80,7 @@ gnome-extensions prefs luna@thanderoy.github.io
 
 - **Panel Position** - Place Luna in the Left, Center, or Right section of the top bar
 - **Hemisphere Selection** - Northern or Southern (moon phases appear mirrored in southern hemisphere)
-- **Update Interval** - How often to recalculate moon phase (15 min - 24 hours)
+- **Update Interval** - How often to recalculate moon phase (15 min - 24 hours). Luna also recalculates whenever you open the popup or the system wakes from sleep.
 
 ---
 
@@ -112,17 +112,16 @@ sudo pacman -S glib2
 
 ## 🧮 How It Works
 
-Luna calculates moon phases using the **Julian Date algorithm**:
+Luna calculates the Moon's position using the main terms from Jean Meeus' *Astronomical Algorithms*:
 
 1. Converts current date to Julian Date
-2. Calculates days since a known new moon (Jan 6, 2000)
-3. Uses the synodic month length (~29.53 days) to determine lunar age
-4. Maps lunar age to one of 8 phases
-5. Calculates illumination using cosine approximation
+2. Calculates the Moon's angle from the Sun, and its distance from Earth
+3. Maps that angle to one of 8 phases and to the illuminated percentage
+4. Finds the last new moon to determine lunar age
 
 This approach is:
 
-- **Accurate** - Based on established astronomical formulas
+- **Accurate** - Within about 250 km for distance, 0.25% for illumination and 10 minutes for age, checked against an astronomical ephemeris for 1970-2070
 - **Offline** - No internet connection required
 - **Fast** - Instant calculations, no network latency
 

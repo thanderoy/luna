@@ -1,56 +1,68 @@
 /* Luna - Moon Phase Indicator Stylesheet
  * SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * Extension stylesheets apply to the whole shell, so every class name is
+ * prefixed with "luna-".
  */
 
+/* The moon icons are near-white, so they always sit on a dark disc. It blends
+ * into dark themes and keeps the moon visible on light ones. */
+.luna-main-icon,
+.panel-button .luna-panel-icon {
+    background-color: rgba(0, 0, 0, 0.75);
+    border-radius: 999px;
+}
+
+.panel-button .luna-panel-icon {
+    padding: 2px;
+    margin: 0 4px;
+}
+
 /* Main popup container */
-.moon-popup-container {
+.luna-popup-container {
     padding: 0;
 }
 
-.moon-popup-content {
+.luna-popup-content {
     padding: 12px;
     min-width: 260px;
 }
 
 /* Header with refresh button */
-.refresh-button {
+.luna-refresh-button {
     padding: 4px;
 }
 
 /* Hero section (icon + phase + illumination) */
-.hero-section {
+.luna-hero-section {
     padding-bottom: 16px;
     border-bottom-width: 1px;
     border-bottom-style: solid;
-    border-bottom-color: rgba(255, 255, 255, 0.15);
+    border-bottom-color: rgba(128, 128, 128, 0.35);
 }
 
-.moon-main-icon {
-    padding-bottom: 8px;
+.luna-main-icon {
+    padding: 6px;
+    margin-bottom: 8px;
 }
 
-.phase-title {
+.luna-phase-title {
     font-size: 1.5em;
     font-weight: bold;
     text-align: center;
 }
 
-.illumination-label {
+.luna-illumination-label {
     font-size: 1em;
-    color: #aaa;
     text-align: center;
 }
 
 /* Details section */
-.details-section {
+.luna-details-section {
     padding-top: 12px;
 }
 
-.dim-label {
-    color: #999;
-}
-
-.small-caps-label {
+.luna-small-caps-label {
     font-size: 0.8em;
     font-weight: 600;
     letter-spacing: 0.5px;
@@ -59,15 +71,15 @@
     text-align: center;
 }
 
-.value-label {
+.luna-value-label {
     font-weight: bold;
 }
 
-.value-label-large {
+.luna-value-label-large {
     font-size: 1.1em;
     font-weight: bold;
 }
 
-.columns-container {
+.luna-columns-container {
     padding-top: 12px;
 }
